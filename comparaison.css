@@ -1,0 +1,71 @@
+/* Graphique de comparaison de la fiche (presentation_resultats.js) : part de l'élément choisi (couleur) sur
+   celle de sa référence (gris), même échelle. Chargé avec le module. */
+.fiche-comparaison { margin: 4px 0 16px; padding: 12px; border: 1px solid var(--bordure); border-radius: var(--rayon); background: var(--creux); }
+.fiche-comparaison h3 { margin: 0 0 6px; }
+.legende-comparaison { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cle-choix, .cle-reference { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
+.cle-choix { background: var(--texte); }
+.cle-reference { height: 4px; background: #8e8c86; opacity: 0.7; }
+.comparaison { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ligne-comparaison { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; font-size: 0.8125rem; }
+.ligne-comparaison .reference { color: var(--discret); min-width: 3.6rem; text-align: right; }
+/* Numéro de panneau en carré de couleur devant le nom (bureau face à sa ville) */
+.nom-part:has(.carre-choix) { display: flex; align-items: center; gap: 8px; }
+.nom-part .carre-choix { min-width: 22px; height: 22px; font-size: 0.75rem; }
+.ligne-comparaison:has(.carre-choix) { align-items: center; }
+.ligne-comparaison:has(.carre-choix) + .piste-comparaison { margin-left: 30px; }
+.piste-comparaison { position: relative; height: 12px; margin-top: 3px; }
+.piste-comparaison span { position: absolute; left: 0; border-radius: 2px; transform-origin: left; animation: remplir 420ms var(--courbe); }
+.barre-choix { top: 0; height: 7px; }
+.barre-reference { top: 8px; height: 4px; background: #8e8c86; opacity: 0.7; }
+/* Résumé de deux sélections comparées (resume_selections.js) */
+.resume-selections .resume-ecart { margin: 0 0 4px; color: var(--secondaire); font-size: 0.8125rem; }
+.resume-selections .resume-base { display: block; margin-top: 2px; }
+.resume-selections .resume-ecart .valeur-grande { margin-right: 6px; color: var(--texte); font-size: 1.75rem; font-weight: 600; }
+.resume-selections .comparaison { gap: 10px; }
+.resume-selections .barre-choix { height: 9px; }
+.detail-selection { margin: 3px 0 0; font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resume-selections.compact .resume-ecart .valeur-grande { font-size: 1.25rem; }
+.resume-selections.compact .detail-selection { white-space: normal; }
+.resume-selections .comparaison > li { min-width: 0; }
+.resume-selections .ligne-comparaison { grid-template-columns: minmax(0, 1fr) auto; }
+/* Barre d'une sélection découpée par candidature (resume_selections.js) */
+.piste-decoupee { display: flex; gap: 1px; height: 10px; }
+.piste-decoupee .part-selection { position: static; display: block; height: 10px; border-radius: 0; animation: none; transition: opacity var(--vite) ease; }
+.piste-decoupee .part-selection:first-child { border-radius: 2px 0 0 2px; }
+.piste-decoupee:has(.survolee) .part-selection:not(.survolee) { opacity: 0.45; }
+.piste-decoupee .bulle-barre { position: absolute; }
+.piste-decoupee .bulle-barre span { position: static; animation: none; }
+.cumul-fiche { margin: 12px 0 16px; }
+/* Fiche unique (spec 0025, presentation_resultats.js) : nom et sous-nom (candidat, nuance, élu) ; fiche
+   sans référence (municipales à la commune) : une colonne de part ; rangée de la mesure en gras */
+.nom-part .nom-texte { min-width: 0; }
+.nom-part .sous-nom { display: block; margin-top: 1px; font-size: 0.75rem; color: var(--discret); }
+.ligne-comparaison.sans-reference { grid-template-columns: minmax(0, 1fr) auto; }
+.comparaison > li.part-mesure .nom-texte, .comparaison > li.part-mesure .num:not(.reference) { font-weight: 600; color: var(--texte); }
+.bloc-participation, .bloc-lignes { margin: 8px 0 12px; }
+.bloc-lignes .synthese-titre { margin-bottom: 4px; }
+.infobulle .texte-infobulle { margin: 4px 0 0; color: var(--secondaire); }
+.infobulle .ligne-mesure.fort strong { color: var(--accent); }
+/* Part cumulée dans la zone de la mesure : même rendu que dans la fiche d'un bureau, sans cadre */
+#selection-indicateur:has(> .resume-selections) { padding: 0; background: none; }
+/* Carte sur téléphone (style.css) : fiche sous la carte, épurée pour se lire sans défiler
+   (demande du propriétaire du 01/12/2026) */
+@media (max-width: 899.98px) and (min-height: 480px) {
+  /* Épuré : ce que la liste des candidats dit déjà, et ce qui commente les chiffres de référence masqués */
+  .scene[data-indicateur$="tete"] #selection-indicateur, #fiche-lignes > .aide,
+  #selection-surtitre, #selection .invite-bureau, #selection #titre-resultats, #selection .legende-comparaison, #selection .synthese-note { display: none !important; }
+  #selection #titre-selection { display: flex; align-items: center; min-height: 44px; margin: 4px 50px 6px 0; font-size: 1.125rem; line-height: 1.25; }
+  #selection-indicateur { margin: 0 0 8px; padding: 8px 10px; }
+  #selection .synthese-titre { margin: 4px 0 2px; font-size: 0.75rem; }
+  #selection .bloc-participation { margin: 4px 0 6px; }
+  /* Une rangée par candidat : nom et part, barre fine dessous ; la référence reste dans le détail */
+  #selection .comparaison { gap: 4px; margin: 4px 0; }
+  #selection .ligne-comparaison { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  #selection .ligne-comparaison .reference, #selection .barre-reference { display: none; }
+  #selection .nom-part .carre-choix { min-width: 20px; height: 20px; font-size: 0.75rem; }
+  #selection .nom-part .sous-nom { display: none; }
+  #selection .piste-comparaison { height: 4px; margin-top: 2px; }
+  #selection .barre-choix { height: 4px; }
+  #selection .ligne-comparaison:has(.carre-choix) + .piste-comparaison { margin-left: 26px; }
+}

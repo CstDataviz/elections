@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Méthode et sources – Carte électorale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=a98af946ce">
+  <link rel="stylesheet" href="pages.css?v=a98af946ce">
+</head>
+<body class="page-document">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="barre">
+    <div class="flottant marque">
+      <svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+      <p class="nom-site"><a href="index.html">Carte électorale</a></p>
+      <span class="sep-marque" aria-hidden="true">/</span>
+      <span class="page-courante">Méthode et sources</span>
+    </div>
+    <nav aria-label="Pages du site" class="flottant outils outils-page">
+      <details class="menu-pages">
+        <summary class="bouton-texte"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="libelle-bouton">Menu</span></summary>
+        <ul>
+          <li><a href="index.html">Carte</a></li>
+          <li><a href="commune.html">Fiche d'une commune</a></li>
+          <li><a href="participation.html">Participation par bureau <span class="tag">présidentielle 2022</span></a></li>
+          <li><a href="alliances.html">Alliances entre deux tours <span class="tag">municipales 2026</span></a></li>
+          <li><a href="methode.html" aria-current="page">Méthode et sources</a></li>
+          <li><a href="mentions.html">Mentions légales</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main id="contenu" class="methode" tabindex="-1">
+    <h1 class="titre-page">Méthode et sources</h1>
+    <p class="intro">Ce que mesurent les chiffres du site, d'où ils viennent et ce qu'ils ne disent pas. Chaque page garde ses propres limites ; celles-ci valent pour toutes.</p>
+
+    <nav aria-label="Sommaire de la page">
+      <ul class="liens-sommaire">
+        <li><a href="#definitions">Définitions</a></li>
+        <li><a href="#regles">Règles de calcul</a></li>
+        <li><a href="#solde">Report de voix probable</a></li>
+        <li><a href="#analyses">Analyses par bureau</a></li>
+        <li><a href="#sources">Sources et licences</a></li>
+      </ul>
+    </nav>
+
+    <section id="definitions" aria-labelledby="titre-definitions">
+      <h2 id="titre-definitions">Définitions</h2>
+      <dl>
+        <dt>Inscrits</dt><dd>Électeurs inscrits sur les listes électorales de la commune ou du bureau, pour le tour considéré.</dd>
+        <dt>Votants</dt><dd>Inscrits qui ont déposé un bulletin, y compris blanc ou nul.</dd>
+        <dt>Blancs</dt><dd>Bulletins blancs (ou enveloppes vides) : comptés parmi les votants, pas parmi les exprimés.</dd>
+        <dt>Nuls</dt><dd>Bulletins déclarés nuls au dépouillement : comptés parmi les votants, pas parmi les exprimés.</dd>
+        <dt>Exprimés</dt><dd>Votants moins les bulletins blancs et nuls : base de la part d'un candidat ou d'une liste.</dd>
+        <dt>Participation</dt><dd>Votants ÷ inscrits × 100, en % des inscrits du même tour.</dd>
+        <dt>Part d'un candidat ou d'une liste</dt><dd>Voix ÷ exprimés × 100, en % des exprimés du même tour.</dd>
+        <dt>Écart en points</dt><dd>Différence entre deux pourcentages de même base (par exemple 2nd tour moins 1er tour) : « +2,0 points » n'est pas « +2 % ».</dd>
+        <dt>Panneau</dt><dd>Numéro attribué à chaque candidature ou liste par la préfecture ou le ministère ; il identifie la candidature dans les fichiers.</dd>
+        <dt>Nuance</dt><dd>Classement politique attribué par le ministère de l'Intérieur à une liste ou à un candidat ; ce n'est pas l'étiquette déclarée.</dd>
+        <dt>Circonscription</dt><dd>Territoire où l'on élit un député aux législatives (577 en France). L'élection a lieu dans la circonscription, pas dans la commune : être en tête dans une commune ne veut pas dire être élu.</dd>
+        <dt>Commune partagée</dt><dd>Commune qui vote dans plusieurs circonscriptions (Toulouse, Paris…). Ses chiffres additionnent des scrutins distincts : les voix des candidats de même nuance y sont additionnées, et cette part n'est le résultat d'aucun candidat. Quand une partie seulement de ses circonscriptions a un 2nd tour, la commune n'en a pas à son échelle : il se lit par circonscription ou par bureau.</dd>
+        <dt>Écart de part d'une sélection</dt><dd>Part des candidatures que vous cochez dans l'élection la plus récente moins la part de celles que vous cochez dans la plus ancienne, en points de % des exprimés. Les deux sélections sont les vôtres : le site n'affirme aucune équivalence entre elles, et un écart de parts ne dit pas que des électeurs sont passés de l'une à l'autre. Une candidature absente d'une commune y compte 0 voix.</dd>
+        <dt>Petite base</dt><dd>Commune ou bureau de moins de 50 inscrits (participation), de moins de 50 exprimés (part d'un candidat ou d'une liste), ou de moins de 50 voix cumulées (report de voix probable) : quelques électeurs suffisent à faire varier fortement le pourcentage ; la valeur est signalée.</dd>
+        <dt>Hachures</dt><dd>Aucune valeur calculable (aucun inscrit, aucun exprimé, ou aucun résultat dans la source) : ce n'est jamais un zéro.</dd>
+      </dl>
+    </section>
+
+    <section id="regles" aria-labelledby="titre-regles">
+      <h2 id="titre-regles">Règles de calcul</h2>
+      <ul>
+        <li>Les chiffres d'une commune viennent du fichier communal du ministère ; ceux de ses bureaux, du fichier par bureau. Les deux ne se déduisent jamais l'un de l'autre ; un écart entre eux est une anomalie signalée, jamais corrigée.</li>
+        <li>Département et région : somme des communes du fichier communal du ministère, jamais la somme des bureaux.</li>
+        <li>Un bureau absent d'un tour est signalé et exclu, jamais compté pour zéro.</li>
+        <li>Deux tours d'une même élection se comparent par bureau ; deux élections différentes, par commune ou par groupe de communes de même territoire, pour tenir compte des fusions de communes.</li>
+        <li>Exception : deux élections se comparent par bureau dans une seule commune, la commune choisie, quand un bureau correspond au même contour de référence (juin 2022) aux deux élections avec des inscrits proches (rapport, rapporté à celui de la commune, à moins de 10 % près). Les autres bureaux sont hachurés, leur cause dite. Ces critères ne garantissent pas le même territoire.</li>
+        <li>Législatives : circonscriptions, chiffres du fichier publié par circonscription ; le report de voix probable et la part d'un candidat se calculent par bureau, pour les bureaux d'une seule circonscription, car les candidats changent d'une circonscription à l'autre.</li>
+        <li>Les classes de couleur sont calculées une fois pour toute la France, pour répartir les communes en groupes de taille voisine, puis arrondies (à 5 points pour la participation, au point pour son évolution, d'où des groupes plus inégaux), sauf le report de voix probable et le taux de maintien apparent, dont les classes sont fixes, et la part d'une liste (municipales) ou d'un candidat (législatives) par bureau, dont les paliers ronds vont jusqu'à sa part la plus forte dans les bureaux de la commune ou de la circonscription ; une valeur égale à un seuil va dans la classe supérieure. Chaque échelle (commune, département, région) a ses propres classes.</li>
+        <li>Municipales à Paris, Lyon et Marseille : en 2026, le conseil municipal est élu sur toute la ville ; les conseils d'arrondissement, élus le même jour par secteur, ne sont pas additionnés au premier.</li>
+        <li>Pas d'analyse d'alliance dans les communes au scrutin par panachage (municipales avant 2026, petites communes).</li>
+      </ul>
+    </section>
+
+    <section id="solde" aria-labelledby="titre-solde">
+      <h2 id="titre-solde">Report de voix probable et taux de maintien apparent</h2>
+      <p>On choisit une ou plusieurs candidatures du 1er tour (leurs voix cumulées forment S) et la candidature du 2nd tour censée les réunir.</p>
+      <dl>
+        <dt>Report de voix probable</dt><dd>Voix de la candidature au 2nd tour moins S, en voix et en % de S. C'est une estimation tirée de totaux : « probable » ne veut pas dire mesuré. Les chiffres par bureau ne disent pas qui a voté pour qui ; un même résultat peut cacher des départs compensés par des arrivées.</dd>
+        <dt>Taux de maintien apparent</dt><dd>Voix au 2nd tour ÷ S × 100. Au-delà de 100 %, la candidature a plus de voix que S, sans dire d'où elles viennent.</dd>
+      </dl>
+      <p>Ces chiffres comparent des totaux agrégés : ils ne disent pas ce qu'a fait chaque électeur. Un maintien apparent peut cacher des départs compensés par des arrivées ; c'est pourquoi le site ne présente jamais comme mesuré un passage d'électeurs d'une candidature à l'autre : il parle de report de voix probable, une estimation.</p>
+    </section>
+
+    <section id="analyses" aria-labelledby="titre-analyses">
+      <h2 id="titre-analyses">Analyses par bureau</h2>
+      <p>La carte montre les bureaux de vote quand on zoome sur une ville, d'après des contours reconstruits par Etalab (juin 2022) ; ces contours sont une approximation, pas des limites officielles. Deux pages complètent la carte, sans contour et sans WebGL :</p>
+      <ul class="liens-analyses">
+        <li><a href="participation.html">Participation par bureau, présidentielle 2022</a></li>
+        <li><a href="alliances.html">Alliances entre deux tours, municipales 2026</a> ; aussi pour les présidentielles 2007 à 2017 et les législatives 2012 et 2017 (depuis la fiche d'une commune), entre candidats d'une même circonscription : une commune partagée est analysée circonscription par circonscription.</li>
+      </ul>
+      <p>Elles listent tous les bureaux, y compris ceux sans contour et les bureaux spéciaux, avec le motif de chaque exclusion.</p>
+    </section>
+
+
+    <section id="sources" aria-labelledby="titre-sources">
+      <h2 id="titre-sources">Sources et licences</h2>
+      <ul>
+        <li>Résultats : ministère de l'Intérieur, résultats définitifs par commune et par bureau de vote (data.gouv.fr, Licence Ouverte 2.0) ; grille des nuances des municipales : circulaire du ministère de l'Intérieur du 2 février 2026.</li>
+        <li>Contours des communes : « Contours administratifs » d'Etalab, issus d'Admin Express de l'IGN et d'OpenStreetMap (ODbL) ; les contours simplifiés servis par ce site sont diffusés sous la même licence ODbL.</li>
+        <li>Législatives 2012 et 2017 : résultats par commune et par circonscription du ministère de l'Intérieur (data.gouv.fr, Licence Ouverte), liste des candidatures du 1er tour de 2012 pour les numéros de panneau (Licence Ouverte 2.0 ; un candidat garde au 2nd tour son numéro du 1er tour, comme le fait le ministère depuis 2017), bureaux du jeu « Données des élections agrégées » ; carte sur les communes d'aujourd'hui (une commune issue d'une fusion porte la somme des communes qui la formaient) et sur les circonscriptions de 2010, les mêmes qu'en 2022 et 2024. En 2012, blancs et nuls ne sont pas séparés.</li>
+        <li>Législatives 2022 et 2024 : résultats par commune, par circonscription et par bureau du ministère de l'Intérieur (data.gouv.fr ; 2024 sous Licence Ouverte 2.0, licence non précisée sur la fiche de 2022) ; contours des circonscriptions : « Contours géographiques des circonscriptions législatives » (data.gouv.fr, Licence Ouverte 2.0, non officiels).</li>
+        <li>Contours des bureaux de vote : répertoire électoral unique, contours reconstruits par Etalab (juin 2022, data.gouv.fr, Licence Ouverte 2.0) ; pour des communes redécoupées depuis, secteurs officiels des bureaux publiés par Bordeaux Métropole (export du 8 novembre 2026, Licence Ouverte), utilisés seulement s'ils n'ont pas changé depuis l'élection.</li>
+        <li>Plans anciens des bureaux de vote, publiés ville par ville : avant juin 2022, aucun contour national n'existe ; quelques villes ont publié le plan de leurs bureaux d'une époque. Un plan ne sert qu'à une élection que son titre ou sa période couvrent (une exception : le plan de Tours publié sous le titre 2014, dont les bureaux sont exactement ceux de la présidentielle 2017), et seulement si chacun de ses bureaux correspond à un bureau de l'élection ; en 2017, les contours de juin 2022 passent d'abord. Les contours des bureaux tirés de ces plans (tuiles de la carte) sont diffusés sous ODbL, comme les contours des communes (chaque plan garde sa licence d'origine, citée ci-dessous). Plans écartés : Le Havre (numéros de bureau non reliés de façon sûre), Roubaix 2012-2014 et Rennes 2015 (licence non précisée), La Rochelle (titre qui ne couvre aucune élection), non servis.
+        <ul>
+          <li>Ville de Paris, « Zones de rattachement des bureaux de vote en 2012 » (bureaux de vote de 2012, ODbL) : sert à la présidentielle 2012 et aux législatives 2012.</li>
+          <li>Ville de Paris, « Zones de rattachement des bureaux de vote en 2014 » (bureaux de vote de 2014, ODbL) : prévu pour : municipales 2014, européennes 2014.</li>
+          <li>Ville de Paris, « Secteurs des bureaux de vote en 2017 » (bureaux de vote de 2017, ODbL) : sert aux législatives 2017.</li>
+          <li>Ville de Paris, « Secteurs des bureaux de vote en 2020 » (bureaux de vote de 2020, ODbL) : prévu pour : municipales 2020.</li>
+          <li>Toulouse Métropole, « Bureaux de vote découpage 2012 » (bureaux de vote de 2012, Licence Ouverte) : sert à la présidentielle 2012 et aux législatives 2012.</li>
+          <li>Toulouse Métropole, « Bureaux de vote découpage 2014 » (bureaux de vote de 2014, Licence Ouverte) : prévu pour : municipales 2014, européennes 2014.</li>
+          <li>Toulouse Métropole, « Elections 2017 - Découpage des bureaux de Vote » (bureaux de vote de 2017 à 2020, Licence Ouverte) : sert à la présidentielle 2017 et aux législatives 2017 ; prévu pour : européennes 2019, municipales 2020.</li>
+          <li>Ville de Tours, « Elections 2008 - Découpage des bureaux de vote - Tours » (bureaux de vote de 2008, Licence Ouverte) : prévu pour : municipales 2008.</li>
+          <li>Ville de Tours, « Elections 2012 - Découpage des bureaux de vote - Tours » (bureaux de vote de 2012, Licence Ouverte) : sert à la présidentielle 2012 et aux législatives 2012.</li>
+          <li>Ville de Tours, « Elections 2014 - Découpage des bureaux de vote - Tours » (bureaux de vote de la présidentielle 2017, plan publié sous le titre 2014, Licence Ouverte) : sert à la présidentielle 2017.</li>
+          <li>Ville de Tours, « Elections 2017 - Découpage des bureaux de vote - Tours » (bureaux de vote des législatives 2017, Licence Ouverte) : sert aux législatives 2017.</li>
+          <li>Ville de Tours, « Elections 2020 - Découpage des bureaux de vote - Tours » (bureaux de vote de 2020, Licence Ouverte) : prévu pour : municipales 2020.</li>
+          <li>Ville de Nantes, « Découpage géographique des bureaux de vote de la ville de Nantes de 2007 à 2014 » (bureaux de vote de 2007 à 2014, Licence Ouverte) : sert à la présidentielle 2007, à la présidentielle 2012 et aux législatives 2012 ; prévu pour : municipales 2008, européennes 2009, municipales 2014, européennes 2014.</li>
+          <li>Ville de Nantes, « Découpage géographique des bureaux de vote de la ville de Nantes de 2015 à 2018 » (bureaux de vote de 2015 à 2018, Licence Ouverte) : sert à la présidentielle 2017 et aux législatives 2017.</li>
+          <li>Ville de Nantes, « Découpage géographique des bureaux de vote de la ville de Nantes de 2019 à 2021 » (bureaux de vote de 2019 à 2021, Licence Ouverte) : prévu pour : européennes 2019, municipales 2020.</li>
+          <li>Mulhouse Alsace Agglomération, « Périmètres des bureaux de vote de 2015 à 2023 sur Mulhouse » (bureaux de vote de 2015 à 2023, Licence Ouverte) : prévu pour : européennes 2019, municipales 2020 (non utilisé en 2017 : les contours de juin 2022 passent d'abord).</li>
+          <li>Métropole Européenne de Lille, « Périmètre des bureaux de vote 2015-2020 – Roubaix » (bureaux de vote de 2015 à 2020, Licence Ouverte) : prévu pour : européennes 2019, municipales 2020 (non utilisé en 2017 : les contours de juin 2022 passent d'abord).</li>
+          <li>Rennes Métropole, « Perimetres des bureaux de vote 2014 » (bureaux de vote de 2014, ODbL) : prévu pour : municipales 2014, européennes 2014.</li>
+        </ul>
+        </li>
+        <li>Logiciels : MapLibre GL JS (licence BSD) ; polices IBM Plex Sans(SIL Open Font License, OFL 1.1), servies par le site.</li>
+        <li>Fond de carte et noms des quartiers (au choix, éteints par défaut) : Plan IGN, photographies aériennes et noms des quartiers (tuiles vectorielles du Plan IGN et leur police de caractères) de l'IGN, Géoplateforme (Licence Ouverte 2.0). Quand vous les allumez, votre navigateur demande ces images au site de l'IGN (data.geopf.fr), qui reçoit donc votre adresse IP ; sans fond ni noms des quartiers, aucune requête ne part vers un autre site.</li>
+        <li>Aucun cookie, aucune mesure d'audience.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Données : ministère de l'Intérieur et data.gouv.fr (Licence Ouverte 2.0) ; contours Etalab, IGN et contributeurs OpenStreetMap (ODbL). Aucun cookie, aucune mesure d'audience.</p>
+  </footer>
+</body>
+</html>

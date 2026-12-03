@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Alliances entre deux tours – Municipales 2026</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=a98af946ce">
+  <link rel="stylesheet" href="pages.css?v=a98af946ce">
+</head>
+<body class="page-document">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="barre">
+    <div class="flottant marque">
+      <svg class="icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+      <p class="nom-site"><a href="index.html">Carte électorale</a></p>
+      <span class="sep-marque" aria-hidden="true">/</span>
+      <span class="page-courante">Alliances entre deux tours</span>
+    </div>
+    <nav aria-label="Pages du site" class="flottant outils outils-page">
+      <details class="menu-pages">
+        <summary class="bouton-texte"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="libelle-bouton">Menu</span></summary>
+        <ul>
+          <li><a href="index.html">Carte</a></li>
+          <li><a href="commune.html">Fiche d'une commune</a></li>
+          <li><a href="participation.html">Participation par bureau <span class="tag">présidentielle 2022</span></a></li>
+          <li><a href="alliances.html" aria-current="page">Alliances entre deux tours <span class="tag">municipales 2026</span></a></li>
+          <li><a href="methode.html">Méthode et sources</a></li>
+          <li><a href="mentions.html">Mentions légales</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <h1 class="titre-page">Alliances entre deux tours</h1>
+    <p class="sous-titre">Municipales 2026 (1er tour le 15 mars, 2nd tour le 22 mars)</p>
+    <p class="intro">Choisissez des listes du 1er tour et la liste du 2nd tour censée les réunir : la page compare, pour la commune et pour chacun de ses bureaux de vote, leurs voix cumulées au 1er tour aux voix de cette liste au 2nd tour.</p>
+    <form id="recherche" class="formulaire-page" role="search" autocomplete="off" novalidate>
+      <label for="champ-commune">Commune (nom ou code INSEE)</label>
+      <div class="ligne-recherche">
+        <input id="champ-commune" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions-communes" placeholder="Bordeaux, 33063" aria-describedby="aide-recherche">
+        <button type="submit">Afficher</button>
+      </div>
+      <ul id="suggestions-communes" class="suggestions" role="listbox" aria-label="Communes suggérées" hidden></ul>
+      <p id="aide-recherche" class="aide">Des suggestions apparaissent à partir de 2 lettres (flèches pour les parcourir, Entrée pour choisir, Échap pour fermer) ; les communes qui ont eu un 2nd tour sont proposées en premier ; les accents sont facultatifs. Exemple : <a href="?commune=33063&amp;t1=2,7&amp;t2=2">Bordeaux, listes 2 et 7 puis liste 2</a>.</p>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div id="choix" hidden>
+        <p id="choix-titre"></p>
+        <ul id="choix-liste"></ul>
+      </div>
+    </form>
+
+    <section id="fiche" hidden aria-labelledby="titre-commune">
+      <h2 id="titre-commune" tabindex="-1"></h2>
+      <p class="lien-fiche"><a id="lien-tous-resultats" href="commune.html"></a></p>
+      <fieldset id="choix-circ" hidden aria-describedby="aide-circ">
+        <legend>Circonscription</legend>
+        <p id="aide-circ" class="aide"></p>
+        <div id="boutons-circ" class="choix-listes"></div>
+      </fieldset>
+      <p id="circ-unique" hidden></p>
+      <p id="exclusion" class="avertissements" hidden></p>
+
+      <div id="selection" hidden>
+        <fieldset id="listes-t1">
+          <legend>1. Cochez une ou plusieurs listes du 1er tour</legend>
+          <p class="source">Source : ministère de l'Intérieur, résultats de la commune. Part des exprimés du 1er tour.</p>
+          <p class="aide">Panneau : numéro de la liste sur les panneaux d'affichage, en général conservé au 2nd tour. Entre parenthèses : nuance politique attribuée par le ministère de l'Intérieur ; une liste sans parenthèses n'a pas reçu de nuance du ministère, ce qui arrive surtout dans les petites communes.</p>
+          <details class="legende">
+            <summary>Signification des nuances</summary>
+            <dl>
+              <dt>LEXG</dt><dd>Liste d'extrême-gauche</dd>
+              <dt>LFI</dt><dd>Liste de La France insoumise</dd>
+              <dt>LCOM</dt><dd>Liste du Parti communiste français</dd>
+              <dt>LSOC</dt><dd>Liste du Parti socialiste</dd>
+              <dt>LVEC</dt><dd>Liste Les Ecologistes</dd>
+              <dt>LUG</dt><dd>Liste d'union à gauche</dd>
+              <dt>LDVG</dt><dd>Liste divers gauche</dd>
+              <dt>LECO</dt><dd>Liste écologiste</dd>
+              <dt>LREG</dt><dd>Liste régionaliste</dd>
+              <dt>LDIV</dt><dd>Liste Divers</dd>
+              <dt>LREN</dt><dd>Liste Renaissance</dd>
+              <dt>LMDM</dt><dd>Liste Mouvement démocrate (MoDem)</dd>
+              <dt>LHOR</dt><dd>Liste Horizons</dd>
+              <dt>LUDI</dt><dd>Liste de l'Union des Démocrates et des Indépendants</dd>
+              <dt>LUC</dt><dd>Liste d'union au centre</dd>
+              <dt>LDVC</dt><dd>Liste divers centre</dd>
+              <dt>LLR</dt><dd>Liste des Républicains</dd>
+              <dt>LUD</dt><dd>Liste d'union à droite</dd>
+              <dt>LDVD</dt><dd>Liste divers droite</dd>
+              <dt>LDSV</dt><dd>Liste de droite souverainiste</dd>
+              <dt>LUDR</dt><dd>Liste d'union des droites pour la République</dd>
+              <dt>LRN</dt><dd>Liste du Rassemblement National</dd>
+              <dt>LREC</dt><dd>Liste Reconquête !</dd>
+              <dt>LUXD</dt><dd>Liste d'union à l'extrême-droite</dd>
+              <dt>LEXD</dt><dd>Liste d'extrême droite</dd>
+            </dl>
+            <p class="aide">Source : <a href="https://www.resultats-elections.interieur.gouv.fr/municipales2026/referentiel.html">grille des nuances de listes du ministère de l'Intérieur</a> (circulaire du 2 février 2026).</p>
+          </details>
+          <div id="cases-t1" class="choix-listes"></div>
+          <p id="alerte-t1" class="avertissements" hidden></p>
+        </fieldset>
+
+        <fieldset id="listes-t2" hidden aria-describedby="proposition">
+          <legend>2. Confirmez la liste du 2nd tour censée les réunir</legend>
+          <p id="proposition"></p>
+          <div id="boutons-t2" class="choix-listes"></div>
+          <p id="libelles" class="aide"></p>
+          <button type="button" id="confirmer">Confirmer et calculer</button>
+          <p id="erreur-t2" class="erreur" role="status" aria-live="polite"></p>
+        </fieldset>
+        <p class="honnetete">Ces chiffres comparent des totaux de voix par bureau. Ils ne montrent pas ce qu'a fait chaque électeur : un taux de maintien de 90 % peut cacher des départs compensés par l'arrivée d'abstentionnistes du 1er tour ou d'électeurs d'autres listes. On parle donc de report de voix probable : une estimation, pas un flux mesuré.</p>
+      </div>
+
+      <section id="resultats" hidden aria-labelledby="titre-resultats">
+        <h3 id="titre-resultats" tabindex="-1">Résultat</h3>
+        <div id="avertissements" class="avertissements" hidden></div>
+
+        <h4 id="titre-table-commune">Commune</h4>
+        <p class="source">Source : ministère de l'Intérieur, résultats définitifs par commune.</p>
+        <div class="defilement" tabindex="0" role="region" aria-labelledby="titre-table-commune">
+          <table id="table-commune">
+            <caption class="visuellement-cache">Report de voix probable et taux de maintien apparent de la commune</caption>
+            <thead>
+              <tr>
+                <th scope="col">Indicateur</th>
+                <th scope="col">Valeur</th>
+                <th scope="col">Base du pourcentage</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <p class="aide">Au-delà de 100 %, la liste a plus de voix au 2nd tour que les listes cochées au 1er : la page ne dit pas d'où elles viennent.</p>
+
+        <h4 id="titre-table-bureaux">Bureaux de vote, du plus faible au plus fort taux de maintien apparent, puis bureaux à petite base</h4>
+        <p class="source">Source : jeu « Données des élections agrégées » (data.gouv.fr), résultats par bureau. Report de voix probable en % et taux de maintien apparent : base = voix cumulées du 1er tour. Parts : base = exprimés du tour.</p>
+        <p class="aide">Les bureaux à petite base (moins de 50 voix cumulées au 1er tour) suivent le classement, sans rang.</p>
+        <label for="filtre-bureau">Filtrer par numéro de bureau</label>
+        <input id="filtre-bureau" type="search" autocomplete="off" aria-describedby="filtre-etat">
+        <p id="filtre-etat" class="aide" role="status" aria-live="polite"></p>
+        <p class="aide indice-defilement">Le tableau défile horizontalement ; la colonne « Bureau » reste visible.</p>
+        <div class="defilement long" tabindex="0" role="region" aria-labelledby="titre-table-bureaux">
+          <table id="table-bureaux">
+            <caption class="visuellement-cache">Report de voix probable et taux de maintien apparent par bureau de vote, classés du plus faible au plus fort taux, puis bureaux à petite base non classés</caption>
+            <thead>
+              <tr>
+                <th scope="col">Bureau</th>
+                <th scope="col">Rang</th>
+                <th scope="col">Voix cumulées 1er tour</th>
+                <th scope="col">Voix 2nd tour</th>
+                <th scope="col">Report de voix probable (voix)</th>
+                <th scope="col">Report de voix probable (%)</th>
+                <th scope="col">Taux de maintien apparent</th>
+                <th scope="col">Part des exprimés 1er tour</th>
+                <th scope="col">Part des exprimés 2nd tour</th>
+                <th scope="col">Écart de part (points)</th>
+                <th scope="col">Votants 1er tour</th>
+                <th scope="col">Votants 2nd tour</th>
+                <th scope="col">Écart votants (2nd − 1er)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="aide">Au-delà de 100 %, la liste a plus de voix au 2nd tour que les listes cochées au 1er : la page ne dit pas d'où elles viennent.</p>
+        <div id="bureaux-exclus" hidden>
+          <h4>Bureaux exclus du classement</h4>
+          <ul id="bureaux-exclus-liste"></ul>
+        </div>
+      </section>
+    </section>
+
+    <section aria-labelledby="titre-methode">
+      <h2 id="titre-methode">Méthode, définitions et limites</h2>
+      <details>
+        <summary>Afficher les explications</summary>
+        <ul>
+          <li><strong>Voix cumulées du 1er tour (S)</strong> : somme des voix des listes cochées. <strong>Voix du 2nd tour (V)</strong> : voix de la liste confirmée.</li>
+          <li><strong>Report de voix probable</strong> = V − S, en voix ; en pourcentage, il est rapporté à S. <strong>Taux de maintien apparent</strong> = V ÷ S × 100. Il peut dépasser 100 % : la liste a alors gagné plus de voix qu'elle n'en a perdu, ce qui ne dit pas d'où elles viennent.</li>
+          <li><strong>Part des exprimés</strong> : S rapporté aux exprimés du 1er tour, V aux exprimés du 2nd tour. L'écart de part est leur différence, en points de pourcentage.</li>
+          <li>Les votants des deux tours sont rappelés pour situer le résultat : une baisse des voix peut accompagner une baisse de la participation.</li>
+          <li data-pour="municipales">La page propose la liste du 2nd tour qui porte le même numéro de panneau qu'une liste cochée (la plus forte au 1er tour s'il y en a plusieurs). Les fusions de listes ne figurent pas dans les données : c'est à vous de confirmer ou de choisir une autre liste. Un libellé différent entre les deux tours est signalé.</li>
+          <li>Un bureau absent d'un des deux tours est exclu du classement, jamais compté pour zéro. Un bureau où les listes cochées n'ont aucune voix au 1er tour n'a pas de taux : il est aussi exclu.</li>
+          <li>Moins de 50 voix cumulées au 1er tour : quelques électeurs suffisent à faire varier fortement les pourcentages ; c'est signalé.</li>
+          <li>Les chiffres de la commune et ceux des bureaux viennent de deux fichiers différents, traités séparément. Ces deux fichiers ont la même origine (les résultats du ministère de l'Intérieur) : leur concordance vérifie notre traitement, elle ne confirme pas les chiffres publiés.</li>
+          <li data-pour="candidats" hidden>La page ne propose aucun candidat du 2nd tour : c'est à vous de choisir celui qui est censé réunir les candidats cochés. Un nom différent entre les deux tours est signalé.</li>
+          <li data-pour="legislatives" hidden>Législatives : l'élection a lieu dans chaque circonscription, avec ses propres candidats. Une commune partagée entre plusieurs circonscriptions est analysée circonscription par circonscription, pour la seule partie de la commune qui y vote : les chiffres de ces parties ne s'additionnent pas. Une circonscription sans 2nd tour (député élu dès le 1er tour) n'est pas analysée. Une commune issue d'une fusion porte la somme des communes de l'époque qui la forment ; ses bureaux portent le nom de leur commune de l'époque.</li>
+          <li data-pour="municipales">Ne sont pas analysées dans cette version : les communes sans 2nd tour, la Polynésie française (vote par panachage) et Paris, Lyon et Marseille (deux élections en même temps : conseil municipal sur toute la ville, conseils d'arrondissement par secteur).</li>
+          <li>Données : <a href="https://www.data.gouv.fr/datasets/donnees-des-elections-agregees">Données des élections agrégées</a> (version du 07/07/2026) et résultats définitifs du ministère de l'Intérieur (<span id="election-donnees">municipales 2026</span>, 1er et 2nd tours), Licence Ouverte 2.0.<span id="blancs-nuls" hidden> En 2007 et 2012, les blancs ne sont pas séparés des nuls.</span></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Données : data.gouv.fr et ministère de l'Intérieur, Licence Ouverte 2.0. Aucun cookie, aucune mesure d'audience.</p>
+  </footer>
+
+  <script src="commun.js?v=a98af946ce"></script>
+  <script src="calcul_alliances.js?v=a98af946ce"></script>
+  <script src="alliances.js?v=a98af946ce"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* Volet de réglages du téléphone, poignées et feuilles du bas (spec 0026), chargée par
+   exploration_telephone.js avec le volet : hors de la première vue (budget de la spec 0011, critère 23).
+   Sans ce module, le panneau « Exploration » garde son en-tête, en bas de l'écran (style.css). */
+@media (max-width: 899.98px) and (min-height: 480px) {
+  /* Exploration en feuille du bas, ouverte par le volet ; repliée, le volet la remplace */
+  .scene .panneau-reglages { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 80dvh; padding: 0 16px 16px; background: var(--panneau); border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
+  .panneau-reglages .entete-panneau { position: sticky; top: 0; z-index: 1; min-height: 52px; margin: 0; background: var(--panneau); }
+  .panneau-reglages .replier { width: 44px; height: 44px; }
+  .panneau-reglages .replier .chevron { transform: rotate(-90deg); }
+  /* Menu et Partager en feuille du bas (décision 8) ; le flou du conteneur la retiendrait */
+  .outils:has(details[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .outils .menu-pages ul { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 40; min-width: 0; max-width: none; max-height: 80dvh; overflow-y: auto; padding: 12px 12px 20px; border-width: 1px 0 0; border-radius: 18px 18px 0 0; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5); }
+  .outils .menu-pages a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; font-size: 0.9375rem; }
+  .outils .menu-pages a .tag { font-size: 0.75rem; }
+  /* Le panneau n'est visible qu'en feuille ouverte par le volet */
+  .scene .panneau-reglages:not([data-feuille]) { display: none; }
+  .scene .panneau-reglages[data-feuille] { box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5); }
+  .resume-reglages, .tours-barre { display: none !important; }
+  .panneau-reglages[data-feuille="election"] #choix > :not([data-partie="election"]),
+  .panneau-reglages[data-feuille="echelle"] #choix > :not([data-partie="echelle"]),
+  .panneau-reglages[data-feuille="mesure"] #choix > :not([data-partie="mesure"]),
+  .panneau-reglages[data-feuille="detail"] #choix > [data-partie]:not([data-partie="detail"]) { display: none !important; }
+  .panneau-reglages[data-feuille] #choix > [data-partie]:not(label) { margin-top: 6px; }
+  .panneau-reglages[data-feuille="election"] .liste-deroulante { position: static; max-height: none; box-shadow: none; }
+  .poignee { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 24px; padding: 0; color: inherit; background: transparent; border: 0; border-radius: 8px; }
+  .poignee .trait, .ligne-volet .trait { display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--bordure-champ); }
+  .poignee-fiche { position: sticky; top: 0; z-index: 2; background: var(--panneau); }
+  /* Zones à glisser du doigt (exploration_telephone.js, glisser) : le navigateur ne garde pas le geste */
+  .volet, .poignee-fiche, .panneau-reglages .entete-panneau { touch-action: none; }
+  /* Menus du fond de carte et de « Aller à » devant la légende (au premier plan, style.css) */
+  .commandes-carte:has(details[open]) { z-index: 5; }
+  /* Bulle du lieu observé, sous la recherche ; fiche cachée sans quitter la sélection */
+  .bulle-lieu { grid-row: 1 / 4; position: absolute; z-index: 5; top: 62px; left: 10px; display: flex; align-items: center; max-width: calc(100% - 76px); background: var(--panneau-voile); border: 1px solid var(--bordure); border-radius: 22px; box-shadow: var(--ombre); }
+  .bulle-lieu-nom { min-width: 0; min-height: 40px; padding: 0 4px 0 14px; overflow: hidden; color: var(--texte); font: inherit; font-size: 0.875rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; background: transparent; border: 0; border-radius: 22px 0 0 22px; }
+  .bulle-lieu-sortie { flex: none; width: 40px; min-width: 40px; min-height: 40px; padding: 0; color: var(--secondaire); font-size: 1.25rem; line-height: 1; background: transparent; border: 0; border-radius: 0 22px 22px 0; }
+  .bulle-lieu :is(button):hover { color: #ffffff; background: var(--survol); }
+  .scene .panneau-analyse.fiche-masquee { display: none; }
+  /* Fiche plus compacte en haut (demande du propriétaire du 03/12/2026) */
+  .poignee-fiche { min-height: 16px; }
+  .scene .panneau-analyse > .entete-panneau { top: 6px; }
+  #selection #titre-selection { min-height: 36px; margin: 0 50px 2px 0; }
+  #selection-surtitre { margin: 0; }
+  .scene .panneau-analyse .fiche-comparaison { margin: 2px 0 10px; padding: 8px 10px; }
+  #selection .fiche-comparaison > h3 { margin: 0 0 2px; }
+  #selection .fiche-comparaison > .resume-selections, #selection .fiche-comparaison .resume-ecart { margin-top: 0; padding-top: 0; }
+  /* Volet de réglages (décisions 1 et 2) */
+  .volet { grid-row: 5; position: relative; z-index: 5; display: flex; flex-direction: column; gap: 6px; margin: 0 10px 10px; padding: 0 8px 8px; background: var(--panneau-voile); border: 1px solid var(--bordure); border-radius: 16px; box-shadow: var(--ombre); }
+  .volet.volet-replie { padding: 0; }
+  .volet-contenu, .rang-volet { display: flex; gap: 6px; min-width: 0; }
+  .volet-contenu { flex-direction: column; }
+  .volet [hidden] { display: none !important; }
+  .choix-volet { display: flex; flex: 1 1 auto; align-items: center; gap: 6px; min-width: 0; min-height: 48px; padding: 5px 8px 5px 10px; color: var(--texte); font: inherit; text-align: left; background: var(--champ); border: 1px solid var(--bordure-puce); border-radius: 10px; }
+  .choix-volet:hover { background: var(--survol); }
+  .choix-volet[data-partie="echelle"] { flex: 0 0 128px; }
+  .choix-volet .chevron-volet { flex: none; color: var(--discret); }
+  .choix-volet-textes { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+  .choix-volet-libelle { font-size: 0.75rem; line-height: 14px; font-weight: 400; color: var(--discret); }
+  /* Valeur longue (« Comparer deux élections ») : deux lignes plutôt qu'un texte coupé */
+  .choix-volet-valeur { display: -webkit-box; overflow: hidden; font-size: 0.875rem; line-height: 17px; font-weight: 600; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  .segments-volet { display: flex; flex: none; gap: 2px; padding: 2px; background: var(--creux); border: 1px solid var(--bordure); border-radius: 10px; }
+  .segments-volet .segment { flex: none; min-width: 40px; padding: 0 6px; font-size: 0.8125rem; }
+  .fixe-volet { display: flex; flex: 0 0 128px; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 48px; margin: 0; padding: 0 12px; border: 1px dashed var(--bordure-puce); border-radius: 10px; }
+  .ligne-volet { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: stretch; gap: 4px; width: 100%; min-height: 52px; padding: 6px 14px 8px; color: var(--texte); font: inherit; text-align: left; background: transparent; border: 0; border-radius: 16px; }
+  .ligne-volet .trait { justify-self: center; }
+  .ligne-volet-texte { overflow: hidden; font-size: 0.875rem; text-overflow: ellipsis; white-space: nowrap; }
+  .ligne-volet-texte strong { font-weight: 600; }
+  .sep-volet { color: var(--discret); }
+}
+@media (min-width: 900px), (max-height: 479.98px) {
+  .volet, .poignee-fiche, .bulle-lieu { display: none; }
+}
