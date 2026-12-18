@@ -1,0 +1,24 @@
+/* Fiche de la carte (resultat_carte.js, chargée avec le module, hors première vue) : bulle au
+   survol de la barre des listes, numéro de panneau dans les tableaux des tours */
+.barre-survol { position: relative; }
+.barre-survol .barre-listes { height: 12px; cursor: default; }
+.barre-survol .barre-listes span { transition: opacity var(--vite) ease; }
+.barre-survol:has(.survolee) .barre-listes span:not(.survolee) { opacity: 0.45; }
+.bulle-barre {
+  position: absolute; bottom: calc(100% + 8px); z-index: 4; width: max-content; max-width: min(100%, 280px); padding: 8px 10px;
+  color: var(--texte); background: var(--panneau); border: 1px solid var(--bordure-champ); border-radius: 8px; box-shadow: var(--ombre);
+  font-size: 0.8125rem; pointer-events: none;
+}
+.bulle-barre p { margin: 0; }
+.bulle-barre p + p { margin-top: 4px; color: var(--secondaire); }
+.bulle-barre-tete { display: flex; align-items: center; gap: 8px; }
+.bulle-barre-tete strong { font-weight: 600; }
+.carre-choix { min-width: 24px; height: 24px; font-size: 0.8125rem; }
+@media (forced-colors: active) {
+  .bulle-barre { border: 1px solid CanvasText; }
+}
+/* Tableaux des tours : carré de la couleur politique et numéro de panneau devant le nom (fiche_affichage.js) */
+th.avec-carre { padding-left: 44px; }
+#selection th.avec-carre { padding-left: 38px; }
+#selection .carre-ligne { left: 6px; top: 4px; }
+.carre-ligne { position: absolute; left: 10px; top: 8px; min-width: 24px; height: 24px; font-size: 0.75rem; }
